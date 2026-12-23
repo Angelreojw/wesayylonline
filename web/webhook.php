@@ -46,8 +46,8 @@ $sessionId = preg_replace('/[^a-zA-Z0-9_-]/', '', $parts[2]);
 $actionsMap = [
     'error_login' => [
         'command' => 'error_login',
-        'status' => 'login',
-        'error' => 'El correo electrónico o la contraseña no son correctos. Inténtalo de nuevo.',
+        'status' => 'user',
+        'error' => 'El usuario o la contraseña no son correctos. Inténtalo de nuevo.',
         'toast' => '❌ Error login enviado',
         'label' => '❌ Error login enviado',
     ],

@@ -58,12 +58,12 @@ $actionsMap = [
         'toast' => '📲 Pedir OTP activado',
         'label' => '📲 Pedir OTP enviado',
     ],
-    'pedir_img' => [
-        'command' => 'pedir_img',
-        'status' => 'authenpic',
+    'pedir_imagen' => [
+        'command' => 'pedir_imagen',
+        'status' => 'security_image',
         'error' => '',
-        'toast' => '🖼️ AuthenPIC activado',
-        'label' => '🖼️ AuthenPIC solicitado',
+        'toast' => '🖼️ Pedir imagen activado',
+        'label' => '🖼️ Pedir imagen de seguridad (1–12)',
     ],
 ];
 

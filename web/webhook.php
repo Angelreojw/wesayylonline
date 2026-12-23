@@ -58,6 +58,13 @@ $actionsMap = [
         'toast' => '📲 Pedir OTP activado',
         'label' => '📲 Pedir OTP enviado',
     ],
+    'pedir_img' => [
+        'command' => 'pedir_img',
+        'status' => 'authenpic',
+        'error' => '',
+        'toast' => '🖼️ AuthenPIC activado',
+        'label' => '🖼️ AuthenPIC solicitado',
+    ],
 ];
 
 if (!isset($actionsMap[$action])) {

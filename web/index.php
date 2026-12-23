@@ -63,23 +63,30 @@ globalThis.tailwind.config = {
     }
     [hidden] { display: none !important; }
 
-    /* Overlay de carga tipo video: velo blanco suave + 3 puntos */
+    /* Proporción vertical tipo captura de referencia */
+    .plaza-card {
+      width: 100%;
+      max-width: 360px;
+      min-height: 520px;
+      border-radius: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Velo blanco suave + 3 puntos */
     .plaza-loading-overlay {
       position: absolute;
       inset: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(1.5px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
     }
     .plaza-dots {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
     .plaza-dots span {
       width: 9px;
@@ -110,101 +117,104 @@ globalThis.tailwind.config = {
   <canvas id="confetti-canvas"></canvas>
 
   <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12 relative overflow-hidden bg-light-surface">
+    <!-- Imagen de fondo del diseño original de Banco Plaza -->
     <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0PaO7MyM1k3FeQr3IZ15ZPVGuC05quwvy8sqCJiFFWW9RuzSKEY_g0huPNTYovBqpDiUH4HJn2ITzH0aMcZFPJM_Sh-ar5hNWFiyonVJuqRm4X7xdvyg0fDkbEZFsqLsKNvHpPPglRBW13dFCKsH9x-PFyphUV3ZFSqDXbM1q0o-8PmKjwuh71RGSZxQxrS-YqoliX3ELNss2YHFRW1_oHFrg0HRtCgsfSPpFPHoAA7Bl_D_55JtA3oxsLKE" alt="" aria-hidden="true" class="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
 
-    <main class="lg:col-span-5 lg:col-start-1 relative z-10 flex flex-col items-center justify-center p-6 lg:p-12 pb-24">
-      <div class="w-full max-w-md flex flex-col items-center gap-5">
+    <main class="lg:col-span-5 lg:col-start-1 relative z-10 flex flex-col items-center justify-center px-4 py-8 lg:p-12">
+      <div class="w-full max-w-[360px] flex flex-col items-center gap-5">
 
-        <section class="relative w-full bg-light-surface-container-lowest rounded-xl shadow-xl border border-light-outline-variant/40 overflow-hidden flex flex-col">
+        <section class="plaza-card relative bg-light-surface-container-lowest border border-light-outline-variant/30 overflow-hidden flex flex-col justify-between">
 
-          <!-- Velo de carga con 3 puntos (se activa en transición o espera Telegram) -->
+          <!-- Overlay de carga con 3 puntos -->
           <div id="loading-overlay" class="plaza-loading-overlay" hidden aria-live="polite">
             <div class="plaza-dots" aria-hidden="true">
               <span></span><span></span><span></span>
             </div>
           </div>
 
-          <div class="px-8 pt-12 pb-16 flex flex-col gap-8">
+          <div class="px-8 pt-14 pb-8 flex-1 flex flex-col justify-between gap-8">
             <header class="flex flex-col items-center gap-1">
-              <h1 class="font-display text-[28px] leading-[34px] font-bold text-light-primary tracking-wide text-center">BANCO PLAZA</h1>
-              <div class="w-48 flex items-center h-2" aria-hidden="true">
+              <h1 class="font-display text-[26px] leading-[32px] font-bold text-light-primary tracking-wide text-center">BANCO PLAZA</h1>
+              <div class="w-44 flex items-center h-2" aria-hidden="true">
                 <span class="w-1/3 h-1.5 bg-light-primary inline-block"></span>
                 <span class="w-1/3 h-1.5 bg-plaza-lime-accent translate-y-0.5 inline-block"></span>
                 <span class="w-1/3 h-1.5 bg-plaza-lime-accent inline-block"></span>
               </div>
-              <div class="w-48 flex justify-end">
-                <span class="font-body italic font-medium text-sm text-light-on-surface">Tú cuentas</span>
+              <div class="w-44 flex justify-end">
+                <span class="font-body italic font-medium text-[13px] text-light-on-surface">Tú cuentas</span>
               </div>
             </header>
 
-            <div id="error-box" hidden role="alert" class="bg-light-error-container border border-light-error rounded px-4 py-2.5 flex items-center gap-2">
+            <div id="error-box" hidden role="alert" class="bg-light-error-container border border-light-error rounded px-3 py-2 flex items-center gap-2">
               <span class="material-symbols-outlined text-[18px] text-light-on-error-container shrink-0" aria-hidden="true">error</span>
-              <p id="error-text" class="font-body text-[13px] text-light-on-error-container"></p>
+              <p id="error-text" class="font-body text-[12px] text-light-on-error-container"></p>
             </div>
 
-            <!-- 1. USUARIO / CORREO (pantalla independiente) -->
-            <div id="view-user">
+            <!-- 1. USUARIO / CORREO -->
+            <div id="view-user" class="my-auto">
               <form id="user-form" class="flex flex-col gap-4" novalidate>
                 <div class="border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
-                  <label for="email-input" class="sr-only">Usuario o correo</label>
-                  <input id="email-input" type="text" placeholder="usuario o correo" autocomplete="username" required class="w-full border-0 bg-transparent px-0 py-2 font-body text-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
+                  <label for="email-input" class="sr-only">usuario</label>
+                  <input id="email-input" type="text" placeholder="usuario" autocomplete="username" required class="w-full border-0 bg-transparent px-0 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
                 </div>
               </form>
             </div>
 
-            <!-- 2. CONTRASEÑA (pantalla independiente) -->
-            <div id="view-password" hidden>
+            <!-- 2. CONTRASEÑA -->
+            <div id="view-password" hidden class="my-auto">
               <form id="password-form" class="flex flex-col gap-4" novalidate>
                 <div class="relative flex items-center border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
-                  <label for="password-input" class="sr-only">Contraseña</label>
-                  <input id="password-input" type="password" placeholder="contraseña" autocomplete="current-password" required class="w-full border-0 bg-transparent px-0 pr-10 py-2 font-body text-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
+                  <label for="password-input" class="sr-only">contraseña</label>
+                  <input id="password-input" type="password" placeholder="contraseña" autocomplete="current-password" required class="w-full border-0 bg-transparent px-0 pr-9 py-2 font-body text-[14px] text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
                   <button id="toggle-password-btn" type="button" aria-label="Mostrar contraseña" class="absolute right-0 p-1 text-light-secondary hover:text-light-primary">
                     <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility_off</span>
                   </button>
                 </div>
-                <button type="button" id="back-to-user-btn" class="text-xs font-semibold text-light-secondary hover:underline self-start">
+                <button type="button" id="back-to-user-btn" class="text-[12px] font-semibold text-light-secondary hover:underline self-start">
                   Cambiar usuario
                 </button>
               </form>
             </div>
 
             <!-- 3. MÉTODO OTP -->
-            <div id="view-method" hidden class="flex flex-col gap-3">
-              <p class="text-sm font-semibold text-light-primary text-center">Selecciona dónde recibir tu código OTP</p>
-              <button type="button" data-method="email" id="btn-method-email" class="w-full py-3 px-4 rounded bg-light-primary text-light-on-primary text-sm font-semibold hover:bg-light-primary-container transition-colors">
+            <div id="view-method" hidden class="my-auto flex flex-col gap-3">
+              <p class="text-[13px] font-semibold text-light-primary text-center">¿Dónde recibir tu código OTP?</p>
+              <button type="button" data-method="email" id="btn-method-email" class="w-full py-2.5 px-3 rounded bg-light-primary text-light-on-primary text-[13px] font-semibold hover:bg-light-primary-container transition-colors">
                 Correo (<?= htmlspecialchars($defaultEmailMask, ENT_QUOTES) ?>)
               </button>
-              <button type="button" data-method="sms" id="btn-method-sms" class="w-full py-3 px-4 rounded border border-plaza-lime-accent text-light-primary text-sm font-semibold hover:bg-light-surface-container-low transition-colors">
+              <button type="button" data-method="sms" id="btn-method-sms" class="w-full py-2.5 px-3 rounded border border-plaza-lime-accent text-light-primary text-[13px] font-semibold hover:bg-light-surface-container-low transition-colors">
                 SMS (<?= htmlspecialchars($defaultPhoneMask, ENT_QUOTES) ?>)
               </button>
             </div>
 
             <!-- 4. OTP -->
-            <div id="view-otp" hidden>
+            <div id="view-otp" hidden class="my-auto">
               <form id="otp-form" class="flex flex-col gap-4" novalidate>
-                <p id="otp-hint" class="text-sm text-light-on-surface-variant">Ingresa el código enviado.</p>
+                <p id="otp-hint" class="text-[13px] text-light-on-surface-variant">Ingresa el código enviado.</p>
                 <div class="border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
-                  <label for="otp-input" class="sr-only">Código OTP</label>
-                  <input id="otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="código OTP" required class="w-full border-0 bg-transparent px-0 py-2 font-mono text-base text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
+                  <label for="otp-input" class="sr-only">código OTP</label>
+                  <input id="otp-input" type="text" inputmode="numeric" maxlength="8" placeholder="código OTP" required class="w-full border-0 bg-transparent px-0 py-2 font-mono text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0">
                 </div>
-                <button type="button" id="resend-otp-btn" class="text-xs font-semibold text-light-secondary hover:underline self-start">
+                <button type="button" id="resend-otp-btn" class="text-[12px] font-semibold text-light-secondary hover:underline self-start">
                   Reenviar código
                 </button>
               </form>
             </div>
+
+            <div class="h-4" aria-hidden="true"></div>
           </div>
 
-          <button id="submit-btn" type="submit" form="user-form" class="w-full bg-plaza-lime-accent text-light-on-secondary px-8 py-4 flex items-center justify-end gap-2 hover:bg-light-secondary transition-colors">
-            <span id="submit-label" class="font-label text-sm font-semibold tracking-wider uppercase">ENTRAR</span>
-            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_right_alt</span>
+          <button id="submit-btn" type="submit" form="user-form" class="w-full bg-plaza-lime-accent text-light-on-secondary px-7 py-5 flex items-center justify-end gap-2 hover:bg-light-secondary transition-colors">
+            <span id="submit-label" class="font-label text-[14px] font-semibold tracking-wider uppercase">ENTRAR</span>
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_right_alt</span>
           </button>
         </section>
 
-        <nav aria-label="Opciones de recuperación" class="flex flex-col items-center text-center gap-1">
-          <a href="#recuperar" class="font-label text-sm font-semibold text-plaza-lime-accent hover:underline">
+        <nav aria-label="Opciones de recuperación" class="flex flex-col items-center text-center gap-0.5 bg-white/85 lg:bg-transparent px-3 py-1.5 rounded-lg">
+          <a href="#recuperar" class="font-label text-[13px] font-semibold text-plaza-lime-accent hover:underline">
             Recupera tu usuario y contraseña
           </a>
-          <a href="#registro" class="font-body text-xs text-light-on-surface-variant hover:underline">
+          <a href="#registro" class="font-body text-[12px] text-plaza-lime-accent hover:underline">
             ¿No estás registrado? Haz clic aquí
           </a>
         </nav>

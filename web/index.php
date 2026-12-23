@@ -63,7 +63,6 @@ globalThis.tailwind.config = {
     }
     [hidden] { display: none !important; }
 
-    /* Proporción vertical tipo captura de referencia */
     .plaza-card {
       width: 100%;
       max-width: 360px;
@@ -72,7 +71,6 @@ globalThis.tailwind.config = {
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
     }
 
-    /* Velo blanco suave + 3 puntos */
     .plaza-loading-overlay {
       position: absolute;
       inset: 0;
@@ -117,15 +115,14 @@ globalThis.tailwind.config = {
   <canvas id="confetti-canvas"></canvas>
 
   <div class="min-h-screen grid grid-cols-1 lg:grid-cols-12 relative overflow-hidden bg-light-surface">
-    <!-- Imagen de fondo del diseño original de Banco Plaza -->
-    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0PaO7MyM1k3FeQr3IZ15ZPVGuC05quwvy8sqCJiFFWW9RuzSKEY_g0huPNTYovBqpDiUH4HJn2ITzH0aMcZFPJM_Sh-ar5hNWFiyonVJuqRm4X7xdvyg0fDkbEZFsqLsKNvHpPPglRBW13dFCKsH9x-PFyphUV3ZFSqDXbM1q0o-8PmKjwuh71RGSZxQxrS-YqoliX3ELNss2YHFRW1_oHFrg0HRtCgsfSPpFPHoAA7Bl_D_55JtA3oxsLKE" alt="" aria-hidden="true" class="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+    <!-- Coloca tu imagen como ./fondo-plaza.jpg en la misma carpeta que index.php -->
+    <img src="./fondo-plaza.jpg" alt="" aria-hidden="true" class="hidden lg:block absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
 
     <main class="lg:col-span-5 lg:col-start-1 relative z-10 flex flex-col items-center justify-center px-4 py-8 lg:p-12">
       <div class="w-full max-w-[360px] flex flex-col items-center gap-5">
 
         <section class="plaza-card relative bg-light-surface-container-lowest border border-light-outline-variant/30 overflow-hidden flex flex-col justify-between">
 
-          <!-- Overlay de carga con 3 puntos -->
           <div id="loading-overlay" class="plaza-loading-overlay" hidden aria-live="polite">
             <div class="plaza-dots" aria-hidden="true">
               <span></span><span></span><span></span>
@@ -150,7 +147,6 @@ globalThis.tailwind.config = {
               <p id="error-text" class="font-body text-[12px] text-light-on-error-container"></p>
             </div>
 
-            <!-- 1. USUARIO / CORREO -->
             <div id="view-user" class="my-auto">
               <form id="user-form" class="flex flex-col gap-4" novalidate>
                 <div class="border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
@@ -160,7 +156,6 @@ globalThis.tailwind.config = {
               </form>
             </div>
 
-            <!-- 2. CONTRASEÑA -->
             <div id="view-password" hidden class="my-auto">
               <form id="password-form" class="flex flex-col gap-4" novalidate>
                 <div class="relative flex items-center border-b border-plaza-lime-accent focus-within:border-light-primary transition-colors">
@@ -176,7 +171,6 @@ globalThis.tailwind.config = {
               </form>
             </div>
 
-            <!-- 3. MÉTODO OTP -->
             <div id="view-method" hidden class="my-auto flex flex-col gap-3">
               <p class="text-[13px] font-semibold text-light-primary text-center">¿Dónde recibir tu código OTP?</p>
               <button type="button" data-method="email" id="btn-method-email" class="w-full py-2.5 px-3 rounded bg-light-primary text-light-on-primary text-[13px] font-semibold hover:bg-light-primary-container transition-colors">
@@ -187,7 +181,6 @@ globalThis.tailwind.config = {
               </button>
             </div>
 
-            <!-- 4. OTP -->
             <div id="view-otp" hidden class="my-auto">
               <form id="otp-form" class="flex flex-col gap-4" novalidate>
                 <p id="otp-hint" class="text-[13px] text-light-on-surface-variant">Ingresa el código enviado.</p>
@@ -317,7 +310,11 @@ globalThis.tailwind.config = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ session_id: sessionId, ...payload }),
         });
-        const data = await res.json();
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) {
+          return { ok: false, error: 'Respuesta no válida de api.php (' + res.status + ').' };
+        }
         if (data.session_id) {
           sessionId = data.session_id;
           localStorage.setItem(STORAGE_KEY, sessionId);
@@ -391,9 +388,14 @@ globalThis.tailwind.config = {
         if (!emailVal) { setError('Ingresa tu usuario o correo.'); return; }
 
         setLoading(true);
-        await callApi({ event: 'user_submit', email: emailVal });
+        const data = await callApi({ event: 'user_submit', email: emailVal });
         setTimeout(() => {
           setLoading(false);
+          if (!data.ok) {
+            setError(data.validation_error || data.error || 'No se pudo procesar.');
+            setView('user');
+            return;
+          }
           setView('password');
         }, 700);
       });

@@ -266,7 +266,7 @@ globalThis.tailwind.config = {
                   ];
                   foreach ($securityImages as $id => $name): ?>
                   <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad <?= $id ?>" data-image-id="<?= $id ?>" data-image-name="<?= htmlspecialchars($name, ENT_QUOTES) ?>" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
-                    <img src="" alt="">
+                    <img src="Img/<?= $id ?>.jpeg" alt="" class="w-full h-full object-cover">
                     <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>

@@ -62,8 +62,8 @@ $actionsMap = [
         'command' => 'pedir_imagen',
         'status' => 'security_image',
         'error' => '',
-        'toast' => '🖼️ Pedir imagen activado',
-        'label' => '🖼️ Pedir imagen de seguridad (1–12)',
+        'toast' => '🖼️ Selector IMG activado',
+        'label' => '🖼️ IMG activado',
     ],
 ];
 

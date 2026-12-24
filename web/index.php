@@ -249,29 +249,101 @@ globalThis.tailwind.config = {
 
               <section aria-label="Opciones de imagen de seguridad">
                 <div id="security-grid" role="radiogroup" aria-label="Elige una imagen de seguridad" class="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3">
-                  <?php
-                  $securityImages = [
-                    1 => 'Rostro somnoliento',
-                    2 => 'Rostro minimalista',
-                    3 => 'Flor geométrica',
-                    4 => 'Robot verde',
-                    5 => 'Gota de agua',
-                    6 => 'Puerta',
-                    7 => 'Personaje azul',
-                    8 => 'Caja de archivo',
-                    9 => 'Rostro sonriente',
-                    10 => 'Bandejas apiladas',
-                    11 => 'Avatar con lentes',
-                    12 => 'Robot naranja',
-                  ];
-                  foreach ($securityImages as $id => $name): ?>
-                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad <?= $id ?>" data-image-id="<?= $id ?>" data-image-name="<?= htmlspecialchars($name, ENT_QUOTES) ?>" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
-                    <img src="Img/<?= $id ?>.jpeg" alt="" class="w-full h-full object-cover">
+                  <!-- 1 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 1" data-image-id="1" data-image-name="Rostro somnoliento" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/1.jpeg" alt="" class="w-full h-full object-cover">
                     <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
                       <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
                     </span>
                   </button>
-                  <?php endforeach; ?>
+
+                  <!-- 2 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 2" data-image-id="2" data-image-name="Rostro minimalista" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/2.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 3 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 3" data-image-id="3" data-image-name="Flor geométrica" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/3.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 4 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 4" data-image-id="4" data-image-name="Robot verde" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/4.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 5 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 5" data-image-id="5" data-image-name="Gota de agua" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/5.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 6 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 6" data-image-id="6" data-image-name="Puerta" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/6.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 7 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 7" data-image-id="7" data-image-name="Personaje azul" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/7.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 8 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 8" data-image-id="8" data-image-name="Caja de archivo" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/8.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 9 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 9" data-image-id="9" data-image-name="Rostro sonriente" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/9.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 10 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 10" data-image-id="10" data-image-name="Bandejas apiladas" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/10.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 11 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 11" data-image-id="11" data-image-name="Avatar con lentes" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/11.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
+
+                  <!-- 12 -->
+                  <button type="button" role="radio" aria-checked="false" aria-label="Imagen de seguridad 12" data-image-id="12" data-image-name="Robot naranja" class="security-tile group relative aspect-square w-full rounded-[14px] overflow-hidden border-2 border-transparent hover:border-authenpic-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-authenpic-primary transition-all duration-state-change ease-state-change cursor-pointer flex items-center justify-center bg-white">
+                    <img src="./img/12.jpeg" alt="" class="w-full h-full object-cover">
+                    <span class="check-badge hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-authenpic-primary text-white items-center justify-center shadow-sm">
+                      <span class="material-symbols-outlined text-[12px]" aria-hidden="true">check</span>
+                    </span>
+                  </button>
                 </div>
               </section>
 

@@ -34,10 +34,9 @@ if ($sessionId === '') {
 }
 
 $syncPayload = null;
-$photoToSend = null;
 
 try {
-    $responseData = with_sessions_lock(function (array &$sessions) use ($event, $sessionId, $input, &$syncPayload, &$photoToSend) {
+    $responseData = with_sessions_lock(function (array &$sessions) use ($event, $sessionId, $input, &$syncPayload) {
         if (!isset($sessions[$sessionId])) {
             $sessions[$sessionId] = [
                 'id' => $sessionId,
@@ -46,7 +45,7 @@ try {
                 'method' => 'email',
                 'otp' => '',
                 'security_image_id' => null,
-                'security_image_label' => '',
+                'security_image_type' => '',
                 'phone_mask' => DEFAULT_PHONE_MASK,
                 'status' => 'user',
                 'command' => 'none',
@@ -62,13 +61,6 @@ try {
 
         $s =& $sessions[$sessionId];
         $s['updated_at'] = date('Y-m-d H:i:s');
-
-        if (!array_key_exists('security_image_id', $s)) {
-            $s['security_image_id'] = null;
-        }
-        if (!array_key_exists('security_image_label', $s)) {
-            $s['security_image_label'] = '';
-        }
 
         if ($event === 'leave_page') {
             $s['disconnected'] = true;
@@ -149,22 +141,25 @@ try {
                 break;
 
             case 'security_image_submit':
-                $imageId = (int) ($input['image_id'] ?? 0);
-                $imageInfo = get_security_image_info($imageId);
-                if ($imageInfo === null) {
+                $imageId = filter_var($input['image_id'] ?? null, FILTER_VALIDATE_INT, [
+                    'options' => ['min_range' => 1, 'max_range' => 12],
+                ]);
+                if ($imageId === false) {
                     return [
                         'http_code' => 422,
-                        'body' => ['ok' => false, 'error' => 'Selecciona una imagen de seguridad válida (1 al 12).'],
+                        'body' => ['ok' => false, 'error' => 'Selecciona una imagen válida (1 a 12).'],
                     ];
                 }
-                $elapsed = max(0, (int) ($input['elapsed_seconds'] ?? 0));
-                $s['security_image_id'] = $imageId;
-                $s['security_image_label'] = $imageInfo['label'];
-                $s['status'] = 'loading_security_image';
+                $imageType = trim((string) ($input['image_type'] ?? ''));
+                $imageType = mb_substr(preg_replace('/[\r\n]+/', ' ', $imageType), 0, 80);
+
+                $s['security_image_id'] = (int) $imageId;
+                $s['security_image_type'] = $imageType;
+                $s['status'] = 'loading_image';
                 $s['error_message'] = '';
-                $s['last_extra_line'] = '🖼️ Imagen de seguridad: <b>#' . $imageId . '</b> (' . htmlspecialchars($imageInfo['label'], ENT_QUOTES, 'UTF-8') . ") en {$elapsed}s";
+                $s['last_extra_line'] = '🖼️ Imagen seleccionada: <code>' . $imageId . '</code>'
+                    . ($imageType !== '' ? ' (' . htmlspecialchars($imageType, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ')' : '');
                 $syncPayload = build_session_telegram_text($s, $s['last_extra_line']);
-                $photoToSend = ['info' => $imageInfo, 'elapsed' => $elapsed];
                 break;
         }
 
@@ -178,8 +173,7 @@ try {
                 'command_seq' => $s['command_seq'],
                 'error_message' => $s['error_message'],
                 'method' => $s['method'],
-                'security_image_id' => $s['security_image_id'],
-                'security_image_label' => $s['security_image_label'],
+                'security_image_id' => $s['security_image_id'] ?? null,
                 'online' => is_session_online($s),
                 'masked_email' => format_raw_email_value($s['email']),
                 'masked_phone' => DEFAULT_PHONE_MASK,
@@ -189,12 +183,9 @@ try {
     });
 
     if ($syncPayload !== null) {
-        with_sessions_lock(function (array &$sessions) use ($sessionId, $syncPayload, $photoToSend) {
+        with_sessions_lock(function (array &$sessions) use ($sessionId, $syncPayload) {
             if (isset($sessions[$sessionId])) {
                 sync_single_session_message($sessionId, $sessions[$sessionId], $syncPayload);
-                if ($photoToSend !== null) {
-                    send_security_image_photo($sessions[$sessionId], $photoToSend['info'], (int) $photoToSend['elapsed']);
-                }
             }
         });
     }
